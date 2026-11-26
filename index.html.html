@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Irrigation – 3D Prototype</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="stage"><canvas id="c"></canvas>
+    <div class="hint">Drag to rotate · scroll / pinch to zoom · right-drag to pan</div>
+  </div>
+  <aside id="panel">
+    <h1>Smart irrigation</h1>
+    <p class="sub">Arduino Uno + soil moisture sensor + relay + water pump</p>
+
+    <section>
+      <button id="btnSensor" class="primary">Insert sensor into soil</button>
+      <div class="row">
+        <button id="btnDry">Make soil dry</button>
+        <button id="btnWet">Make soil wet</button>
+      </div>
+      <button id="btnRefill">Refill water tank</button>
+    </section>
+
+    <section>
+    <div class="gauges">
+      <div class="g"><span>Soil moisture</span><b id="moist">--%</b></div>
+      <div class="g"><span>Pump</span><b id="pump" class="off">OFF</b></div>
+      <div class="g"><span>Tank</span><b id="tank">100%</b></div>
+    </div>
+    <div class="bar"><i id="bar"></i><u id="tDry"></u><u id="tWet"></u></div>
+    </section>
+
+    <section>
+      <label>Pump turns ON below <b id="vDry">30</b>%
+        <input id="sDry" type="range" min="10" max="50" value="30"></label>
+      <label>Pump turns OFF above <b id="vWet">60</b>%
+        <input id="sWet" type="range" min="50" max="90" value="60"></label>
+      <label>Evaporation speed <b id="vEvap">0.8</b> %/s
+        <input id="sEvap" type="range" min="0" max="3" step="0.1" value="0.8"></label>
+    </section>
+
+    <section>
+      <h2>Serial monitor</h2>
+      <pre id="serial"></pre>
+    </section>
+
+    <details>
+      <summary>Arduino sketch used by this simulation</summary>
+<pre>const int SENSOR = A0, RELAY = 7;
+const int DRY_PCT = 30, WET_PCT = 60;
+bool pumpOn = false;
+
+void setup() {
+  pinMode(RELAY, OUTPUT);
+  digitalWrite(RELAY, LOW);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int raw = analogRead(SENSOR);          // ~1023 dry, ~300 wet
+  int pct = constrain(map(raw, 1023, 300, 0, 100), 0, 100);
+
+  if (pct &lt; DRY_PCT)  pumpOn = true;     // soil is dry
+  if (pct &gt;= WET_PCT) pumpOn = false;    // soil is moist enough
+  digitalWrite(RELAY, pumpOn ? HIGH : LOW);
+
+  Serial.print("Moisture: "); Serial.print(pct);
+  Serial.println(pumpOn ? "%  Pump ON" : "%  Pump OFF");
+  delay(1000);
+}</pre>
+    </details>
+  </aside>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

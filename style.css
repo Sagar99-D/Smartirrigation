@@ -1,0 +1,31 @@
+:root{--ink:#16301f;--paper:#eef3e8;--leaf:#2f7d3b;--water:#1f8fd6;--soil:#6b4a2b;--line:#c9d6bf}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:15px/1.45 "Trebuchet MS",Verdana,sans-serif;color:var(--ink);background:var(--paper)}
+#app{display:flex;height:100%}
+#stage{position:relative;flex:1;min-width:0;background:linear-gradient(#bfe3f5,#e9f4e1)}
+#c{width:100%;height:100%;display:block;touch-action:none}
+.hint{position:absolute;left:14px;bottom:10px;font-size:12px;opacity:.7}
+#panel{width:360px;overflow:auto;padding:18px;border-left:2px solid var(--line);background:#f7faf3}
+h1{margin:0;font:700 26px Georgia,serif}
+h2{font:700 15px Georgia,serif;margin:0 0 6px}
+.sub{margin:2px 0 14px;opacity:.7;font-size:13px}
+section{margin-bottom:16px}
+button{width:100%;margin:4px 0;padding:10px;border:1.5px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}
+button:hover{background:#e4efdc}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+button.primary{background:var(--leaf);color:#fff;border-color:var(--leaf);font-weight:700}
+.row{display:flex;gap:8px}
+.gauges{display:flex;gap:8px}
+.g{flex:1;padding:8px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+.g span{display:block;font-size:12px;opacity:.7}
+.g b{font-size:20px}
+b.on{color:var(--water)} b.off{color:#a33}
+.bar{position:relative;height:14px;margin-top:10px;border-radius:7px;background:#e3dccf;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--water);transition:width .3s}
+.bar u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+label{display:block;margin-bottom:10px;font-size:13px}
+input[type=range]{width:100%}
+#serial{height:150px;overflow:auto;margin:0;padding:8px;border-radius:8px;background:#13221a;color:#9bf0b0;font:12px/1.4 Consolas,monospace;white-space:pre-wrap}
+details pre{padding:8px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:auto;font:11px/1.4 Consolas,monospace}
+summary{cursor:pointer;font-weight:700}
+@media(max-width:800px){#app{flex-direction:column}#stage{flex:none;height:55%}#panel{width:100%;border-left:0;border-top:2px solid var(--line)}}
